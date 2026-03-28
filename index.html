@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Digital Campaign Manager</title>
+  <link rel="stylesheet"
+  href="style.css">
+</head>
+<body>
+<h2>MyCampaignList</h2>
+
+<select id="page">
+  <option value="1">Car Deals India</option>
+  <option value="2">Travel Diaries</option>
+</select>
+
+<input id="name" placeholder="Campaign Name">
+<input id="budget" placeholder="Budget $">
+<input type = "date" id = "startDate">
+<input type = "date" id = "endDate">
+<button onclick="create()">Create</button>
+<h2>Campaign List</h2>
+<ul id="list"></ul>
+<script>
+  let data = [];
+  async function create() {
+  let name= document.getElementById('name').value;
+  let budget= document.getElementById('budget').value;
+  let startDate = document.getElementById('startDate').value;
+  let endDate= document.getElementById('endDate').value;
+    // validation checkpoint
+    if (!name || !budget || !startDate || !endDate ) {
+    alert("All fields are required");
+    return;
+    }
+
+    if (budget <= 0) {
+    alert("Budget must be greater than 0");
+    return;
+    }
+    let payload = {
+      name: name,
+      budget : budget,
+      startDate : startDate,
+      endDate : endDate
+    };
+   // Dupulicate checkpoint
+   
+   let exists = data.find(c =>
+   c.name.toLowerCase() === name.toLowerCase());
+
+   if (exists && !editId) {
+   alert("Campaign already exists");
+   return;
+  }
+   
+  await fetch('http://localhost:3000/campaign', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+    });
+    load();
+   }
+  
+   // load section
+  async function load() {
+  let res = await fetch(`http://localhost:3000/campaigns`);
+  data = await res.json();
+  let list = document.getElementById('list');
+  list.innerHTML = '';
+
+  data.forEach(c => {
+    list.innerHTML += `<li>${c.name} - ₹${c.budget}
+    (${c.startDate} to ${c.endDate})
+    <button onclick="del(${c.id})">
+    Delete</button></li>`;
+
+  });     
+      
+}
+  //  delete section
+  async function del(id) {await
+  fetch(`http://localhost:3000/campaign/${id}`,{
+   method: 'DELETE'
+    
+  });
+  load();
+}
+</script>
+
+</body>
+</html>

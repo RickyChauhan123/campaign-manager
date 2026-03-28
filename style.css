@@ -1,0 +1,33 @@
+body {
+  font-family:Arial;
+  background:url(https://images.unsplash.com/photo-1557682250-33bd709cbe85) ;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center
+  ;
+  padding: 30px;
+  background: rgba(188, 54, 143, 0.635);
+}
+h2 {
+  color:rgb(0, 255, 26);
+}
+input , select{
+  padding:10px;
+  margin:8px;
+  border:2px solid #38371d
+}
+button{
+    padding:10px 12px;
+    margin-left:4px ;
+    background-color: rgb(26, 0, 128);
+    color:white;
+    cursor:pointer;
+}
+li {
+    background:white;
+    padding:15px;
+    margin: 10px 0;
+    border-radius:6px;
+    list-style:none;
+
+}
